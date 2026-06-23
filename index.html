@@ -6,11 +6,11 @@
         <title>Weather</title>
         <link
             rel="shortcut icon"
-            href="/assets/icons/weather.ico"
+            href="./assets/icons/weather.ico"
             type="image/x-icon"
         />
         <link rel="stylesheet" href="./assets/css/style.css" />
-        <script defer src="./src/index.js"></script>
+        <script type="module" src="./src/index.js"></script>
     </head>
     <body>
         <div class="container">
@@ -18,12 +18,12 @@
             <form class="weather-form">
                 <div class="input-container">
                     <label for="city-name">City name</label>
-                    <input type="text" id="city" />
+                    <input type="text" id="city-name" />
                 </div>
 
                 <div class="input-container">
                     <label for="city-id">City ID</label>
-                    <input type="text" id="city-id" />
+                    <input type="text" id="city-id" disabled />
                 </div>
 
                 <div class="choice">
@@ -65,7 +65,9 @@
 
                 <div class="actions">
                     <button type="submit" class="action-btn">Weather</button>
-                    <button type="button" class="action-btn">Cancel</button>
+                    <button type="button" id="cancel-btn" class="action-btn">
+                        Cancel
+                    </button>
                 </div>
             </form>
         </div>
