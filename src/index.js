@@ -1,6 +1,6 @@
 import { API_KEY } from './api.js';
 
-const weatherForm = document.querySelector('weather-form');
+const weatherForm = document.querySelector('.weather-form');
 
 // ---> inputs
 const cityName = document.getElementById('city-name');
@@ -13,6 +13,8 @@ const getById = document.getElementById('by-id');
 const temperature = document.getElementById('temperature');
 const windSpeed = document.getElementById('wind');
 const humidity = document.getElementById('humidity');
+
+const errorMsg = document.querySelector('.error-message');
 
 // ---> buttons
 const cancelBtn = document.getElementById('cancel-btn');
@@ -35,24 +37,6 @@ getById.addEventListener('change', (event) => {
     }
 });
 
-// const c = 'London';
-// const id = 22223;
-
-// function getWeather() {
-//     let url = 'https://api.openweathermap.org/data/2.5/weather?q=';
-
-//     fetch(`${url}${с}&appid=${API_KEY}&units=metric`)
-//         .then((weather) => {
-//             console.log(weather);
-//             return weather.json();
-//         })
-//         .then((data) => {
-//             console.log(data);
-//         });
-// }
-
-// getWeather();
-
 async function getWeather(inputValue, searchType) {
     let baseUrl = 'https://api.openweathermap.org/data/2.5/weather?';
     let url = '';
@@ -63,14 +47,27 @@ async function getWeather(inputValue, searchType) {
     } else {
         url = `${baseUrl}id=${inputValue}&appid=${API_KEY}&units=metric`;
     }
+    try {
+        const response = await fetch(url);
+        if (!response.ok) {
+            throw new Error(`Error ${response.status}: ${response.statusText}`);
+        }
 
-    let response = await fetch(url);
-    data = await response.json();
-    console.log(data);
+        data = await response.json();
+        console.log(data);
 
-    temperature.textContent = data.main.temp;
-    windSpeed.textContent = data.wind.speed;
-    humidity.textContent = data.main.humidity;
+        temperature.textContent = data.main.temp;
+        windSpeed.textContent = data.wind.speed;
+        humidity.textContent = data.main.humidity;
+    } catch (error) {
+        console.error(error.message);
+        errorMsg.textContent = error.message;
+    }
 }
 
-getWeather('Odessa', 'name');
+weatherForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (getByName.checked) {
+        getWeather(cityName.value.trim(), 'name');
+    }
+});
