@@ -69,5 +69,16 @@ weatherForm.addEventListener('submit', (event) => {
     event.preventDefault();
     if (getByName.checked) {
         getWeather(cityName.value.trim(), 'name');
+    } else {
+        getWeather(cityId.value.trim(), 'id');
     }
+});
+
+cancelBtn.addEventListener('click', () => {
+    cityName.value = '';
+    cityId.value = '';
+    errorMsg.textContent = '';
+    temperature.textContent = '';
+    windSpeed.textContent = '';
+    humidity.textContent = '';
 });

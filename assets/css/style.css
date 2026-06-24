@@ -74,7 +74,6 @@ h1 {
     font-weight: 500;
 }
 
-
 .results-container {
     display: flex;
     justify-content: space-between;
@@ -83,8 +82,8 @@ h1 {
 }
 
 .error-message {
-    text-align: center; 
-    color: #b40531;   
+    text-align: center;
+    color: #b40531;
     font-weight: 600;
     font-size: 16px;
     margin-bottom: 20px;
@@ -130,7 +129,6 @@ h1 {
     border-radius: 4px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
-
-/* #cancel-btn {
-    background-color: #afffa8;
-} */
+.action-btn:hover {
+    background-color: rgb(255, 242, 102);
+}
